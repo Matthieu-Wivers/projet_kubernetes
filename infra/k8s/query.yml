@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: query
-          image: tp-query:v1
+          image: uery:latest
           imagePullPolicy: Never
           ports:
             - containerPort: 4002

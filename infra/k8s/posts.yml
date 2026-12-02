@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: posts
-          image: tp-posts:v1
+          image: posts:latest
           imagePullPolicy: Never
           ports:
             - containerPort: 4000

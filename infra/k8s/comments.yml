@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: comments
-          image: tp-comments:v1
+          image: comments:latest
           imagePullPolicy: Never
           ports:
             - containerPort: 4001

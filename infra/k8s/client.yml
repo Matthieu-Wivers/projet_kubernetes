@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: client
-          image: tp-client:v1
+          image: client:latest
           imagePullPolicy: Never
           ports:
             - containerPort: 3000
