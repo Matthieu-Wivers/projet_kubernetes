@@ -1,37 +1,49 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: blog
+  name: blog-api
   annotations:
-    nginx.ingress.kubernetes.io/use-regex: "true"
+    traefik.ingress.kubernetes.io/router.priority: "100"
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
   rules:
     - http:
         paths:
-          - path: /posts/[^/]+/comments$
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: comments-srv
-                port:
-                  number: 4001
-          - path: /posts/create$
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: posts-clusterip-srv
-                port:
-                  number: 4000
-          - path: /posts$
-            pathType: ImplementationSpecific
+          - path: /posts
+            pathType: Exact
             backend:
               service:
                 name: query-srv
                 port:
                   number: 4002
+
+          - path: /posts/create
+            pathType: Exact
+            backend:
+              service:
+                name: posts-clusterip-srv
+                port:
+                  number: 4000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: blog
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /posts
+            pathType: Prefix
+            backend:
+              service:
+                name: comments-srv
+                port:
+                  number: 4001
+
           - path: /
-            pathType: ImplementationSpecific
+            pathType: Prefix
             backend:
               service:
                 name: client-srv
