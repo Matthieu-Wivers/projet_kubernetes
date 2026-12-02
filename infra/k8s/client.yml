@@ -16,6 +16,9 @@ spec:
         - name: client
           image: client:latest
           imagePullPolicy: Never
+          env:
+            - name: BROWSER
+              value: "none"
           ports:
             - containerPort: 3000
 ---
