@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: client
-          image: client:latest
+          image: client:relative-api
           imagePullPolicy: Never
           env:
             - name: BROWSER
